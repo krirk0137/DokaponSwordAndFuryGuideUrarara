@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urara — Dokapon! Sword of Fury</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #110d2a;
+    --card:     #1e1640;
+    --card2:    #261a4e;
+    --pink:     #ff6baa;
+    --lavender: #c4b0ff;
+    --gold:     #ffd04e;
+    --green:    #5de89a;
+    --red:      #ff5f7e;
+    --text:     #ede6ff;
+    --muted:    #8e82b8;
+    --border:   #3a2e6a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── Hero ─────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #1e0a3c 0%, #2a0f5a 50%, #1a0838 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '✦ ✦ ✦';
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    color: var(--border); font-size: 12px; letter-spacing: 10px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(255,107,170,.6);
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--pink); }
+  .hero-sub {
+    color: var(--lavender);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  /* HP bar animation */
+  .hp-bar-wrap {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .hp-label {
+    display: flex; justify-content: space-between;
+    font-size: 11px; font-weight: 700;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .hp-track {
+    background: #0e0924;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    height: 18px;
+    overflow: hidden;
+  }
+  .hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5de89a, #a8ffcc);
+    border-radius: 99px;
+    width: 0%;
+    animation: fillHP 1.6s cubic-bezier(.4,0,.2,1) .4s forwards;
+    box-shadow: 0 0 12px rgba(93,232,154,.5);
+  }
+  @keyframes fillHP { to { width: 88%; } }
+
+  /* tags */
+  .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .tag {
+    font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 6px;
+    border: 1px solid;
+  }
+  .tag-pink   { border-color: var(--pink);     color: var(--pink); }
+  .tag-gold   { border-color: var(--gold);     color: var(--gold); }
+  .tag-green  { border-color: var(--green);    color: var(--green); }
+  .tag-purple { border-color: var(--lavender); color: var(--lavender); }
+
+  /* ── Layout ───────────────────────────────── */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+
+  section { margin-top: 40px; }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── Cards ────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .card + .card { margin-top: 12px; }
+
+  .card-title {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 14px; line-height: 1.65; color: var(--lavender);
+  }
+  .card-note {
+    margin-top: 10px; font-size: 12px; font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* pill badge inside card */
+  .pill {
+    display: inline-block;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 2px 10px; border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .pill-pink   { background: rgba(255,107,170,.18); color: var(--pink); }
+  .pill-purple { background: rgba(196,176,255,.15); color: var(--lavender); }
+
+  /* ── Stat bars ────────────────────────────── */
+  .stat-list { display: flex; flex-direction: column; gap: 12px; }
+  .stat-row { display: grid; grid-template-columns: 90px 1fr 60px; align-items: center; gap: 10px; }
+  .stat-name { font-size: 13px; font-weight: 700; }
+  .bar-track {
+    background: #0e0924; border: 1px solid var(--border);
+    border-radius: 99px; height: 10px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 99px;
+    animation: growBar 1.2s cubic-bezier(.4,0,.2,1) .6s both;
+    transform-origin: left;
+  }
+  @keyframes growBar { from { width: 0 !important; } }
+  .bar-pink   { background: linear-gradient(90deg, var(--pink), #ffaad0); }
+  .bar-gold   { background: linear-gradient(90deg, var(--gold), #ffe99a); }
+  .bar-green  { background: linear-gradient(90deg, var(--green), #a8ffd0); }
+  .bar-blue   { background: linear-gradient(90deg, #6bcfff, #b0eaff); }
+  .bar-gray   { background: var(--border); }
+  .stat-tip   { font-size: 11px; color: var(--muted); font-weight: 700; text-align: right; }
+
+  /* ── Level-up formula ─────────────────────── */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media(max-width:480px){ .formula-grid { grid-template-columns: 1fr; } }
+
+  .formula-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .formula-card h4 {
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--muted);
+    font-weight: 800; margin-bottom: 10px;
+  }
+  .formula-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    font-size: 13px;
+  }
+  .formula-item:last-child { border-bottom: none; }
+  .formula-val {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 15px;
+  }
+  .c-pink   { color: var(--pink); }
+  .c-gold   { color: var(--gold); }
+  .c-green  { color: var(--green); }
+  .c-blue   { color: #6bcfff; }
+  .c-muted  { color: var(--muted); }
+  .c-lav    { color: var(--lavender); }
+
+  /* ── Gains table ──────────────────────────── */
+  .gains-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .gains-table th {
+    text-align: left; padding: 10px 14px;
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .gains-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(58,46,106,.5);
+    font-weight: 600;
+  }
+  .gains-table tr:last-child td { border-bottom: none; }
+  .gains-table .auto-val { color: var(--lavender); }
+  .gains-table .man-val  { color: var(--gold); }
+  .gains-table .total-val { font-family: 'Fredoka One', sans-serif; font-size: 16px; }
+  .gains-table .skip      { color: var(--muted); font-size: 12px; }
+
+  /* ── Tips / warnings ──────────────────────── */
+  .tip-list { display: flex; flex-direction: column; gap: 10px; }
+  .tip {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .tip-body { font-size: 13px; line-height: 1.6; color: var(--lavender); }
+  .tip-body strong { color: var(--text); }
+
+  /* ── Footer ───────────────────────────────── */
+  .footer {
+    margin-top: 60px;
+    text-align: center;
+    color: var(--border);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="hero-badge">Dokapon! Sword of Fury — Character Guide</div>
+  <h1>URA<span>RA</span></h1>
+  <p class="hero-sub">Lightning Bruiser · Beginner-Friendly · AT+SP Growth</p>
+  <div class="hp-bar-wrap">
+    <div class="hp-label"><span>Auto-Recovery (Field Skill)</span><span>Level × 2 HP</span></div>
+    <div class="hp-track"><div class="hp-fill"></div></div>
+  </div>
+  <div class="tags">
+    <span class="tag tag-pink">AT Growth</span>
+    <span class="tag tag-purple">SP Growth</span>
+    <span class="tag tag-green">Self Heal</span>
+    <span class="tag tag-gold">Beginner</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ════════════ SKILLS ════════════ -->
+  <section>
+    <div class="section-label">Skills</div>
+    <div class="card">
+      <div class="pill pill-green">🌿 Field Skill</div>
+      <div class="card-title">Auto-Recovery</div>
+      <div class="card-desc">
+        ฟื้น HP เท่ากับ <strong>Level × 2</strong> ทุกเทิร์นในแผนที่ —
+        การฟื้นนี้เกิดขึ้น <strong>ก่อน</strong> ดาเมจจาก Poison / Ebola
+        ทำให้อยู่รอดได้ดีในดันเจี้ยน whale และ underwater
+      </div>
+      <div class="card-note">⚠ ถ้าถูก Field Magic spam จาก player อื่น heal จะสู้ไม่ทัน</div>
+    </div>
+    <div class="card">
+      <div class="pill pill-pink">⚔ Battle Skill</div>
+      <div class="card-title">Perfect Health</div>
+      <div class="card-desc">
+        ฟื้น HP <strong>เต็ม 100%</strong> ในการต่อสู้ แต่มีโอกาสล้มเหลว <strong>50%</strong>
+        ใช้เป็น emergency เท่านั้น อย่าพึ่งตลอด
+      </div>
+      <div class="card-note">💡 ลอง Defend หรือ Counter ก่อน ใช้ Perfect Health ตอน HP วิกฤตเท่านั้น</div>
+    </div>
+  </section>
+
+  <!-- ════════════ STAT PRIORITY ════════════ -->
+  <section>
+    <div class="section-label">Stat Priority</div>
+    <div class="card">
+      <div class="stat-list">
+        <div class="stat-row">
+          <span class="stat-name c-green">Stamina</span>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:92%"></div></div>
+          <span class="stat-tip">ลงเยอะสุด</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-name c-pink">Attack</span>
+          <div class="bar-track"><div class="bar-fill bar-pink" style="width:75%"></div></div>
+          <span class="stat-tip">สำคัญมาก</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-name c-lav">Magic</span>
+          <div class="bar-track"><div class="bar-fill bar-blue" style="width:35%"></div></div>
+          <span class="stat-tip">นิดหน่อย</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-name c-muted">Speed</span>
+          <div class="bar-track"><div class="bar-fill bar-gray" style="width:12%"></div></div>
+          <span class="stat-tip">ได้เองอัตโนมัติ</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-name c-muted">Defend</span>
+          <div class="bar-track"><div class="bar-fill bar-gray" style="width:5%"></div></div>
+          <span class="stat-tip">ให้ gear ช่วย</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ LEVEL UP FORMULA ════════════ -->
+  <section>
+    <div class="section-label">Level Up Formula</div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>🔒 Fixed (อัตโนมัติ)</h4>
+        <div class="formula-item">
+          <span>Attack</span>
+          <span class="formula-val c-pink">+1</span>
+        </div>
+        <div class="formula-item">
+          <span>Speed</span>
+          <span class="formula-val c-lav">+1</span>
+        </div>
+        <div class="formula-item" style="opacity:.4">
+          <span>อื่นๆ</span>
+          <span class="formula-val c-muted">—</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>✋ เลือกได้ (4 แต้ม/เลเวล)</h4>
+        <div class="formula-item">
+          <span>Stamina</span>
+          <span class="formula-val c-green">2 แต้ม</span>
+        </div>
+        <div class="formula-item">
+          <span>Attack</span>
+          <span class="formula-val c-pink">1 แต้ม</span>
+        </div>
+        <div class="formula-item">
+          <span>Magic</span>
+          <span class="formula-val c-blue">1 แต้ม</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px; background: rgba(255,208,78,.06); border-color: rgba(255,208,78,.25);">
+      <div class="card-desc" style="font-size:13px;">
+        🎁 ถ้าเปิด <strong style="color:var(--gold)">Advantage</strong> option จะได้ +1 แต้มพิเศษต่อเลเวล &nbsp;/&nbsp;
+        บางเลเวลได้ <strong style="color:var(--gold)">5–6 แต้ม</strong> แทน 4 — ลง Stamina เพิ่มได้เลย
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ LEVEL 10 GAINS ════════════ -->
+  <section>
+    <div class="section-label">Gains ที่ควรได้ตอน Level 10</div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <table class="gains-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th>Fixed (+อัตโนมัติ)</th>
+            <th>Manual (+เลือก)</th>
+            <th>รวม</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="c-pink" style="font-weight:800">Attack</td>
+            <td class="auto-val">+9</td>
+            <td class="man-val">+9</td>
+            <td class="total-val c-pink">+18</td>
+          </tr>
+          <tr>
+            <td class="c-lav" style="font-weight:800">Speed</td>
+            <td class="auto-val">+9</td>
+            <td class="man-val">—</td>
+            <td class="total-val c-lav">+9</td>
+          </tr>
+          <tr>
+            <td class="c-green" style="font-weight:800">Stamina</td>
+            <td class="auto-val">—</td>
+            <td class="man-val">+18 แต้ม</td>
+            <td class="total-val c-green">+180 HP</td>
+          </tr>
+          <tr>
+            <td class="c-blue" style="font-weight:800">Magic</td>
+            <td class="auto-val">—</td>
+            <td class="man-val">+9</td>
+            <td class="total-val c-blue">+9</td>
+          </tr>
+          <tr>
+            <td class="c-muted" style="font-weight:800">Defend</td>
+            <td class="skip">—</td>
+            <td class="skip">ข้าม</td>
+            <td class="skip">ให้ gear ช่วย</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:10px; font-size:13px; color:var(--muted);">
+      ⚠ ตัวเลขข้างบนคือ <strong style="color:var(--text)">gains จากเลเวล 1→10</strong>
+      ยังไม่รวม base stats เริ่มต้นของ Urara — ใช้ตรวจสอบว่าลงถูกทางหรือเปล่า
+    </div>
+  </section>
+
+  <!-- ════════════ TIPS ════════════ -->
+  <section>
+    <div class="section-label">Tips & สิ่งที่ต้องระวัง</div>
+    <div class="tip-list">
+      <div class="tip">
+        <div class="tip-icon">⚔</div>
+        <div class="tip-body"><strong>อาวุธแนะนำ:</strong> Draco Blade หรือ Unicorn Spear — มี DF bonus สูงชดเชยการไม่ลง Defend ได้ดีมาก</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🚫</div>
+        <div class="tip-body"><strong>Demon Shield + Nihilist Sword:</strong> ห้ามถือคู่กันเด็ดขาด ถ้าจำเป็นต้องเลือกอย่างใดอย่างหนึ่ง เลือก Nihilist Sword</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🌊</div>
+        <div class="tip-body"><strong>Whale / Underwater Dungeon:</strong> Auto-Recovery ช่วยได้มากในดันเจี้ยนที่มี passive damage — ประหยัดเงินค่า Inn ไปซื้อ items แทน</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">💊</div>
+        <div class="tip-body"><strong>HP เพิ่มนอกจาก level up ได้จาก:</strong> Dr. J.J. (จ่ายเงินเพิ่มทุก stat 1–2), Event UFO (เพิ่มทุก stat), gear ที่มี HP bonus</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">⚠</div>
+        <div class="tip-body"><strong>Urara ไม่เหมาะ full 10-chapter run</strong> ถ้าคุ้นเกมแล้ว ตัวอื่นอย่าง Gamamaru มี ability ที่ stronger กว่าในระยะยาว</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  <p>Dokapon! Sword of Fury (Steam 2025) · Urara Character Guide</p>
+</div>
+
+</body>
+</html>
